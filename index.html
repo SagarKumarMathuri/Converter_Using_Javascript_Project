@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOM CALCULATOR</title>
+</head>
+<body>
+  <h1>project Using a BOM</h1>
+  <script>
+    let option = prompt("Select operation:\n 1. Basic Arithmetric (+,-,*,/)\n2. Currency Conversion (Doller to Rupee or Rupee to Doller)\n3. Weight Conversion (kg to Gram)\n4. Temperature Conversion (Calsius to Fahrenheit)\nEnter choice (1/2/3/4):")
+
+    switch (option) {
+      case '1':
+        let num1 = parseFloat(prompt("Enter the First Number"));
+        let num2 = parseFloat(prompt("Enter the Second Number"));
+        let operation = prompt("Enter the option: => +,-,*,/")
+        let result ;
+        if(operation === "+") result = num1+num2;
+        else if(operation === "-") result = num1-num2;
+        else if(operation === "*") result = num1*num2;
+        else if(operation === "/") result = num1/num2;
+        else result = "Invalid opration";
+        
+        alert("Result : " + result)
+        break;
+      case '2' :
+        let CurrencyChoice = prompt("Enter '1' to convert Doller to Rupee or '2' to convert rupee to Doller:")
+        let amount = parseFloat(prompt("Enter the amount :"))
+        let exchangeRate = 84.84 ;
+        
+        if(CurrencyChoice === '1'){
+          let result = amount*exchangeRate
+          alert("Result = "+ result +"Rupees")
+        }else if(CurrencyChoice === '2'){
+          let result = amount / exchangeRate
+          alert("Result = "+ result +"Dollers")
+        }else{
+          alert("Invalid currency choice")
+        }
+       break;
+
+       case '3':
+        let kg = parseFloat(prompt("Enter the weight in kg"))
+        alert("Result "+ (kg*1000)+ "grams")
+        break;
+
+        case '4':
+          let cs = parseFloat(prompt("Enter the temperature in Celsius"))
+          let Fahrenheit = (cs * 9/5) +32
+          alert("Result " + Fahrenheit + "Fahrenheit")
+          break;
+
+          default: alert("Invalid Choice ")
+    }
+  </script>
+</body>
+</html>
